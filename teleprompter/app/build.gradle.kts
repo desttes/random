@@ -19,6 +19,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+    // Compresses the speech library, for a smaller download.
+    packaging { jniLibs.useLegacyPackaging = true }
 }
 
 dependencies {
