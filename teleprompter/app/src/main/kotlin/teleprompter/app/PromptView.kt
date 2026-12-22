@@ -63,7 +63,8 @@ class PromptView(context: Context, attrs: AttributeSet?) : View(context, attrs) 
         text.removeSpan(next)
         val current = script.words.getOrNull(word)
         val start = current?.start ?: text.length
-        if (text.length < start) return
+        // Until the first layout there is no text to color; rebuild() calls this again.
+        if (text.length != script.text.length) return
         text.setSpan(said, 0, start, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         if (current != null) text.setSpan(next, start, current.end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
     }

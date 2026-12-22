@@ -10,8 +10,8 @@ android {
         applicationId = "teleprompter.app"
         minSdk = 30
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
     compileOptions {
@@ -20,6 +20,7 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     // Compresses the speech library, for a smaller download.
+    testOptions { unitTests.isIncludeAndroidResources = true }
     packaging { jniLibs.useLegacyPackaging = true }
 }
 
@@ -34,6 +35,8 @@ dependencies {
     implementation("androidx.camera:camera-view:$camerax")
     implementation("com.alphacephei:vosk-android:0.3.70@aar")
     implementation("net.java.dev.jna:jna:5.13.0@aar")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.16")
 }
 
 val checkModel by tasks.registering {
