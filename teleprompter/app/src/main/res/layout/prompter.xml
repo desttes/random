@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <teleprompter.app.PromptView
+            android:id="@+id/prompt"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="55" />
+
+        <Space
+            android:id="@+id/gap"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="30" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxLines="2"
+            android:padding="6dp"
+            android:shadowColor="#000"
+            android:shadowRadius="6"
+            android:textColor="#FFF"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center">
+
+            <Button android:id="@+id/top" style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="Top" />
+            <Button android:id="@+id/smaller" style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="A−"
+                android:contentDescription="Smaller text" />
+            <Button android:id="@+id/record"
+                android:layout_width="0dp" android:layout_height="64dp" android:layout_weight="1.6" android:text="Record" />
+            <Button android:id="@+id/larger" style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="A+"
+                android:contentDescription="Larger text" />
+            <Button android:id="@+id/flip" style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="0dp" android:layout_height="56dp" android:layout_weight="1" android:text="Flip"
+                android:contentDescription="Switch camera" />
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/shade"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:contentDescription="Background darkness"
+            android:max="220" />
+    </LinearLayout>
+</FrameLayout>
